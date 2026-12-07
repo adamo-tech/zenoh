@@ -205,13 +205,13 @@ impl TlsServerConfig {
             None => TLS_CLOSE_LINK_ON_EXPIRATION_DEFAULT,
         };
 
-        // Install ring based rustls CryptoProvider.
-        rustls::crypto::ring::default_provider()
+        // Install the aws-lc-rs rustls CryptoProvider: it prefers the hybrid X25519MLKEM768 post-quantum key exchange.
+        rustls::crypto::aws_lc_rs::default_provider()
             // This can be called successfully at most once in any process execution.
             // Call this early in your process to configure which provider is used for the provider.
             // The configuration should happen before any use of ClientConfig::builder() or ServerConfig::builder().
             .install_default()
-            // Ignore the error here, because `rustls::crypto::ring::default_provider().install_default()` will inevitably be executed multiple times
+            // Ignore the error here, because `rustls::crypto::aws_lc_rs::default_provider().install_default()` will inevitably be executed multiple times
             // when there are multiple quic links, and all but the first execution will fail.
             .ok();
 
@@ -362,13 +362,13 @@ impl TlsClientConfig {
             None => TLS_CLOSE_LINK_ON_EXPIRATION_DEFAULT,
         };
 
-        // Install ring based rustls CryptoProvider.
-        rustls::crypto::ring::default_provider()
+        // Install the aws-lc-rs rustls CryptoProvider: it prefers the hybrid X25519MLKEM768 post-quantum key exchange.
+        rustls::crypto::aws_lc_rs::default_provider()
             // This can be called successfully at most once in any process execution.
             // Call this early in your process to configure which provider is used for the provider.
             // The configuration should happen before any use of ClientConfig::builder() or ServerConfig::builder().
             .install_default()
-            // Ignore the error here, because `rustls::crypto::ring::default_provider().install_default()` will inevitably be executed multiple times
+            // Ignore the error here, because `rustls::crypto::aws_lc_rs::default_provider().install_default()` will inevitably be executed multiple times
             // when there are multiple quic links, and all but the first execution will fail.
             .ok();
 

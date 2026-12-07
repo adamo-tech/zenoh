@@ -152,7 +152,7 @@ proc-macro2 = "1.0.101"
 prometheus-client = "0.24.0"
 quinn = "0.11.5"
 quinn-proto = "0.11.5"
-web-transport-quinn = { version = "0.12.0", default-features = false, features = ["ring"] }
+web-transport-quinn = { version = "0.12.0", default-features = false, features = ["aws-lc-rs"] }
 quote = "1.0.40"
 rand = { version = "0.8.5", default-features = false } # Default features are disabled due to usage in no_std crates
 rand_chacha = "0.3.1"
@@ -163,9 +163,12 @@ rlimit = "0.10.2"
 ron = "0.12.0"
 rsa = "0.9.9"
 rustc_version = "0.4.1"
+# aws-lc-rs, not ring: only aws-lc-rs implements ML-KEM, and
+# prefer-post-quantum puts the hybrid X25519MLKEM768 key exchange first.
 rustls = { version = "0.23.31", default-features = false, features = [
+  "aws-lc-rs",
   "logging",
-  "ring",
+  "prefer-post-quantum",
   "tls12",
 ] }
 rustls-native-certs = "0.8.1"
